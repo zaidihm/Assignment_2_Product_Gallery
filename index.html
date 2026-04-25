@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2 - Product Card Gallery</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <style>
+    body {
+      background: linear-gradient(180deg, #f8f9ff 0%, #eef1ff 100%);
+      color: #1f2937;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #111827 0%, #1f2937 100%) !important;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+      color: #ffffff;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 12px 28px rgba(13, 110, 253, 0.22);
+    }
+
+    .card {
+      border: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 1rem 2rem rgba(31, 41, 55, 0.16) !important;
+    }
+
+    .card-img-top {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-section-title {
+      color: #111827;
+      font-weight: 700;
+    }
+
+    #add-product {
+      border-radius: 1rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 24px rgba(17, 24, 39, 0.08);
+    }
+
+    .btn {
+      border-radius: 0.7rem;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Product Gallery</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#add-product">Add Product</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <section class="hero-section mb-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <h1 class="h3 fw-bold mb-2">Discover Your Next Favorite Product</h1>
+          <p class="mb-0 opacity-75">
+            Browse beautifully presented products, add your own items, and manage your gallery in seconds.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="#add-product" class="btn btn-light fw-semibold">Add a Product</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0 product-section-title">Product Gallery</h2>
+        <button id="load-sample-btn" class="btn btn-outline-primary">Load Sample Products</button>
+      </div>
+
+      <div id="loading-alert" class="alert alert-info d-none" role="alert">
+        Loading sample products, please wait...
+      </div>
+
+      <div id="product-grid" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    </section>
+
+    <section id="add-product" class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5 mb-3 product-section-title">Add New Product</h3>
+        <form id="product-form" novalidate>
+          <div class="mb-3">
+            <label for="product-name" class="form-label">Product Name</label>
+            <input type="text" class="form-control" id="product-name" required />
+            <div class="invalid-feedback">Please enter a product name.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="product-price" class="form-label">Product Price</label>
+            <input type="number" class="form-control" id="product-price" min="0.01" step="0.01" required />
+            <div class="invalid-feedback">Please enter a valid price greater than 0.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="product-description" class="form-label">Product Description</label>
+            <textarea class="form-control" id="product-description" rows="3" required></textarea>
+            <div class="invalid-feedback">Please enter a product description.</div>
+          </div>
+
+          <button type="submit" class="btn btn-success">Add Product</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="./script.js?v=2"></script>
+</body>
+</html>
